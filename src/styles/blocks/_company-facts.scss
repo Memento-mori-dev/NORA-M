@@ -1,0 +1,134 @@
+@use '../helpers' as helpers;
+
+.company-facts {
+  margin-block-end: helpers.rem(32);
+
+  &__list {
+    position: relative;
+
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 274fr) minmax(0, 273fr)) minmax(0, 274fr);
+    gap: helpers.rem(8);
+
+    list-style: none;
+
+    &::before {
+      position: absolute;
+      inset-inline: helpers.rem(1) 0;
+      bottom: helpers.rem(6);
+
+      height: helpers.rem(1);
+
+      background: url('/src/assets/company-facts/facts-line.svg') left center / auto 100% no-repeat;
+
+      content: '';
+
+      @include helpers.tablet-layout {
+        inset-inline-start: helpers.rem(7);
+
+        background-image: url('/src/assets/company-facts/facts-line-tablet.svg');
+      }
+    }
+  }
+
+  &__item {
+    position: relative;
+
+    padding-block-end: helpers.rem(37);
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      z-index: 1;
+
+      width: helpers.rem(13);
+      height: helpers.rem(13);
+
+      background: url('/src/assets/company-facts/facts-plus.svg') center / contain no-repeat;
+    }
+
+    &::after {
+      inset-inline: auto 0;
+    }
+
+    @include helpers.mobile-above {
+      &::before,
+      &:last-child::after {
+        content: '';
+      }
+    }
+  }
+
+  &__title.nora-heading {
+    min-height: 2.2em;
+
+    font-size: helpers.rem(20);
+  }
+
+  &__description {
+    margin: helpers.rem(8) 0 0;
+
+    color: var(--nora-color-text-secondary);
+
+    font: 400 #{helpers.rem(14)} / 1.4 'Onest', Arial, sans-serif;
+  }
+
+  @include helpers.tablet {
+    &__title.nora-heading {
+      font-size: helpers.rem(16);
+    }
+  }
+
+  @include helpers.mobile {
+    margin-block-end: helpers.rem(24);
+
+    padding-inline: var(--section-inner-gutter);
+
+    &__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    &__item {
+      padding-block-end: 0;
+
+      &:not(:last-child) {
+        --divider-offset: #{helpers.rem(17)};
+
+        padding-block-end: calc(var(--divider-offset) + #{helpers.rem(29)});
+
+        background: url('/src/assets/company-facts/facts-line-mobile.svg') left bottom calc(var(--divider-offset) + #{helpers.rem(6)}) / auto helpers.rem(1) repeat-x;
+
+        &::before,
+        &::after {
+          bottom: var(--divider-offset);
+
+          content: '';
+        }
+      }
+
+      &:first-child {
+        --divider-offset: #{helpers.rem(16)};
+      }
+    }
+
+    &__title.nora-heading {
+      min-height: 0;
+
+      line-height: helpers.rem(18);
+    }
+
+    &__description {
+      line-height: helpers.rem(20);
+    }
+  }
+}

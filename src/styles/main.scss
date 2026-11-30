@@ -3,7 +3,9 @@
 @use 'blocks/popular-categories';
 @use 'blocks/recommendations';
 @use 'blocks/promotions';
+@use 'blocks/ready-solutions';
 @use 'blocks/partners';
+@use 'blocks/company-facts';
 @use 'blocks/brand-lines';
 @use 'blocks/contact-banner';
 @use 'blocks/wholesale-banner';
@@ -11,3 +13,4 @@
 @use 'blocks/company-reviews';
 @use 'blocks/useful-materials';
 @use 'blocks/company-news';
+@use 'blocks/company-approach';

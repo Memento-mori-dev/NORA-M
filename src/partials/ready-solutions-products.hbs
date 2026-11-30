@@ -1,0 +1,15 @@
+<div class="ready-solutions__products" id="{{id}}" style="--product-count: {{products.length}}" hidden>
+  <ul class="ready-solutions__product-list" role="list" aria-label="{{label}}">
+    {{#each products}}
+      {{> ready-solutions-product }}
+    {{/each}}
+  </ul>
+  <div class="ready-solutions__product-slider swiper">
+    <ul class="ready-solutions__mobile-list swiper-wrapper" role="list" aria-label="{{label}}">
+      {{#each mobileProducts}}
+        {{> recommendation-card assetDirectory="ready-solutions" href=href }}
+      {{/each}}
+    </ul>
+  </div>
+  <div class="ready-solutions__product-scrollbar swiper-scrollbar"></div>
+</div>

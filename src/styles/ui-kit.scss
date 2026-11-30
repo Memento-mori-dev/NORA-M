@@ -1,4 +1,5 @@
 @use 'components/nora-heading';
+@use 'components/nora-button';
 @use 'components/nora-chip';
 @use 'components/nora-catalog-link';
 @use 'components/nora-card-actions';
@@ -178,7 +179,6 @@
   }
 }
 
-.nora-button,
 .nora-point {
   padding: 0;
 
@@ -200,65 +200,6 @@
 
   &:active {
     transform: translateY(helpers.rem(1));
-  }
-}
-
-.nora-button {
-  min-height: helpers.rem(44);
-
-  padding: helpers.rem(12) helpers.rem(16);
-
-  background: var(--nora-color-text-primary);
-  color: var(--nora-color-background-canvas);
-
-  font: 500 #{helpers.rem(14)} / 1.4 'Onest', Arial, sans-serif;
-
-  @include helpers.hover(false) {
-    background: var(--nora-color-brand-accent);
-  }
-
-  &__chevron {
-    display: block;
-
-    transform: rotate(-90deg);
-  }
-
-  &__bag {
-    position: relative;
-
-    width: helpers.rem(20);
-    height: helpers.rem(20);
-  }
-
-  &__bag-handle,
-  &__bag-body {
-    position: absolute;
-  }
-
-  &__bag-handle {
-    top: helpers.rem(2.5);
-    left: helpers.rem(6.5);
-  }
-
-  &__bag-body {
-    top: helpers.rem(5.5);
-    left: helpers.rem(2.6262);
-  }
-
-  &--label {
-    min-width: helpers.rem(156);
-  }
-
-  &--icon {
-    width: helpers.rem(40);
-    height: helpers.rem(40);
-    min-height: 0;
-
-    padding: 0;
-  }
-
-  &--preview-hover {
-    background: var(--nora-color-brand-accent);
   }
 }
 
@@ -321,7 +262,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nora-button,
   .nora-point {
     transition: none;
   }

@@ -2,9 +2,9 @@
   <div class="recommendation-card__media recommendation-card__media--{{image}}">
     <div class="recommendation-card__gallery swiper">
       <div class="swiper-wrapper">
-        <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/recommendations/{{image}}.png?webp" loading="lazy" alt=""></div>
-        <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/recommendations/{{image}}.png?webp" loading="lazy" alt=""></div>
-        <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/recommendations/{{image}}.png?webp" loading="lazy" alt=""></div>
+        <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/{{#if assetDirectory}}{{assetDirectory}}{{else}}recommendations{{/if}}/{{image}}.png?webp" loading="lazy" alt=""></div>
+        <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/{{#if assetDirectory}}{{assetDirectory}}{{else}}recommendations{{/if}}/{{image}}.png?webp" loading="lazy" alt=""></div>
+        <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/{{#if assetDirectory}}{{assetDirectory}}{{else}}recommendations{{/if}}/{{image}}.png?webp" loading="lazy" alt=""></div>
       </div>
     </div>
     <div class="recommendation-card__actions">
@@ -21,7 +21,7 @@
     </div>
 
     <div class="recommendation-card__description">
-      <h3 class="recommendation-card__title">{{title}}{{#if model}}<br><span> {{model}}</span>{{/if}}</h3>
+      <h3 class="recommendation-card__title">{{#if href}}<a class="recommendation-card__link" href="{{href}}">{{/if}}{{title}}{{#if model}}<br><span> {{model}}</span>{{/if}}{{#if href}}</a>{{/if}}</h3>
       <div class="recommendation-card__finish">
         <span>Хром</span>
         <img loading="lazy" src="/src/assets/recommendations/finishes.svg" width="28" height="8" alt="">

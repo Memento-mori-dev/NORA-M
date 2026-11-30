@@ -273,6 +273,12 @@
   }
 
   &__meta,
+  &__link {
+    color: inherit;
+
+    text-decoration: none;
+  }
+
   &__details {
     color: var(--nora-color-text-secondary);
   }
@@ -290,6 +296,12 @@
 
     font: 500 #{helpers.rem(14)} / 1.1 'Unbounded', Arial, sans-serif;
     text-transform: uppercase;
+  }
+
+  &__link {
+    color: inherit;
+
+    text-decoration: none;
   }
 
   &__details {

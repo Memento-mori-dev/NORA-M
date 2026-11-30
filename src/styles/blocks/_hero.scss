@@ -1,4 +1,5 @@
 @use '../helpers' as helpers;
+@use '../components/nora-icon-link';
 
 .hero {
   --hero-diagram-width: #{helpers.rem(341)};
@@ -63,21 +64,6 @@
 
   &__brand-accent {
     color: var(--nora-color-brand-accent);
-  }
-
-  &__cta {
-    display: inline-block;
-    padding: helpers.rem(12) helpers.rem(16);
-    border-radius: helpers.rem(10);
-    background: var(--nora-color-text-primary);
-    color: var(--nora-color-background-canvas);
-    font-weight: 500;
-    text-decoration: none;
-    transition: background-color var(--transition-duration) var(--transition-easing);
-
-    @include helpers.hover(false) {
-      background: var(--nora-color-brand-accent);
-    }
   }
 
   &__features {
@@ -376,10 +362,6 @@
       font-size: helpers.rem(24);
     }
 
-    &__cta {
-      border-radius: helpers.rem(8);
-    }
-
     &__features div > span {
       width: helpers.rem(36);
       height: helpers.rem(36);
@@ -412,7 +394,7 @@
     }
 
     &__cta#{&}__mobile-only {
-      display: inline-block;
+      display: inline-flex;
     }
 
     &__panels {
@@ -647,63 +629,7 @@
 }
 
 .hero {
-  &__cta {
-    overflow: hidden;
-    position: relative;
-    isolation: isolate;
-    background: none;
-
-    &::before,
-    &::after {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: inherit;
-      content: '';
-      pointer-events: none;
-      transition: transform var(--transition-duration) var(--transition-easing);
-    }
-
-    &::before {
-      background: var(--nora-color-text-primary);
-      transition-delay: .1s;
-    }
-
-    &::after {
-      background: var(--nora-color-brand-accent);
-      transform: translateY(100%);
-    }
-
-    @include helpers.hover(false) {
-      background: none;
-
-      &::before {
-        transform: scale(.85);
-        transition-delay: 0s;
-      }
-
-      &::after {
-        transform: translateY(0);
-        transition-delay: .1s;
-      }
-    }
-
-    &:focus-visible {
-      &::before {
-        transform: scale(.85);
-        transition-delay: 0s;
-      }
-
-      &::after {
-        transform: translateY(0);
-        transition-delay: .1s;
-      }
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    &__cta::before,
-    &__cta::after,
     &__timeline {
       transition: none;
     }

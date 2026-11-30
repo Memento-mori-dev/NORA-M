@@ -20,6 +20,9 @@ const entries = {
   'popular-categories': { script: '/src/script/popular-categories.js', wrapper: 'container' },
   recommendations: { script: '/src/script/recommendations.js', wrapper: 'container' },
   promotions: { script: '/src/script/promotions.js', wrapper: 'container' },
+  'ready-solutions': { script: '/src/script/ready-solutions.js' },
+  'about-company': { wrapper: 'about-company-section' },
+  'company-facts': {},
   'brand-lines': { script: '/src/script/brand-lines.js' },
   partners: { script: '/src/script/partners.js' },
   'company-reviews': { script: '/src/script/company-reviews.js', wrapper: 'container' },
@@ -27,7 +30,7 @@ const entries = {
   'useful-materials': { script: '/src/script/useful-materials.js', wrapper: 'container' },
   'company-news': { wrapper: 'container' },
   'wholesale-banner': { wrapper: 'wholesale-section' },
-  'about-company': { script: '/src/script/about-company.js', wrapper: 'container' },
+  'company-approach': { script: '/src/script/company-approach.js', wrapper: 'container' },
 };
 
 function entryPath(name, extension) {

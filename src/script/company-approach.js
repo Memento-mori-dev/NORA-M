@@ -1,4 +1,4 @@
-const section = document.querySelector('.about-company');
+const section = document.querySelector('.company-approach');
 
 if (section) {
   const toggle = section.querySelector('.nora-disclosure-toggle');

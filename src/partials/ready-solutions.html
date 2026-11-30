@@ -1,0 +1,57 @@
+{{#*inline "ready-solutions-photo"}}
+  <img class="ready-solutions__photo" src="/src/assets/ready-solutions/{{image}}.png?webp" width="1024" height="572" alt="" loading="lazy">
+{{/inline}}
+
+<section class="ready-solutions" aria-labelledby="ready-solutions-title">
+  <div class="container">
+    <div class="ready-solutions__intro">
+      <h2 class="nora-heading" id="ready-solutions-title">Готовые решения</h2>
+      <p>Специальные цены на дверную и мебельную фурнитуру. Выбирайте качественные решения на выгодных условиях.</p>
+    </div>
+
+    <div class="ready-solutions__slider swiper" id="ready-solutions-scenes">
+      <div class="ready-solutions__cards swiper-wrapper">
+        {{#each readySolutionSlides}}
+          <article class="ready-solutions__card swiper-slide">
+            <div class="ready-solutions__scene">
+              <h3 class="nora-heading ready-solutions__title">{{title}}</h3>
+              <div class="ready-solutions__media">
+                {{#if mobileImage}}
+                  <picture>
+                    <source media="(width < 48rem)" srcset="/src/assets/ready-solutions/{{mobileImage}}.webp">
+                    {{> ready-solutions-photo }}
+                  </picture>
+                {{else}}
+                  {{> ready-solutions-photo }}
+                {{/if}}
+                <span class="nora-heading ready-solutions__number" aria-hidden="true">{{number}}</span>
+                {{#if mutedPoint}}
+                  <span class="ready-solutions__point ready-solutions__point--muted" style="--point-x: 53.435%; --point-y: 57.265%">
+                    <span class="ready-solutions__point-tile" aria-hidden="true">
+                      <img src="/src/assets/ready-solutions/point-muted.svg" width="10" height="10" alt="" loading="lazy">
+                    </span>
+                  </span>
+                {{/if}}
+                {{#each points}}
+                  {{> ready-solutions-point }}
+                {{/each}}
+              </div>
+            </div>
+
+            {{#each points}}
+              {{> ready-solutions-products }}
+            {{/each}}
+          </article>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="ready-solutions__pagination nora-slider-pagination" role="group" aria-label="Сцены готовых решений"></div>
+    <div class="ready-solutions__mobile-products"></div>
+
+    <div class="ready-solutions__controls">
+      {{> nora-slider-arrow label="Предыдущее решение" controls="ready-solutions-scenes" disabled=true }}
+      {{> nora-slider-arrow label="Следующее решение" controls="ready-solutions-scenes" next=true disabled=true }}
+    </div>
+  </div>
+</section>
