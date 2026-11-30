@@ -13,6 +13,53 @@
     <main class="ui-kit">
       <h1 class="ui-kit__title">UI Kit НОРА-М</h1>
 
+      <section class="ui-kit__section" aria-labelledby="spacing-title">
+        <h2 id="spacing-title">Отступы мобильной версии</h2>
+        <ul class="ui-kit__spacing" role="list">
+          <li>
+            <span>4 px</span>
+            <code class="ui-kit__token">--nora-space-4</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-4)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>8 px</span>
+            <code class="ui-kit__token">--nora-space-8</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-8)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>12 px</span>
+            <code class="ui-kit__token">--nora-space-12</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-12)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>16 px</span>
+            <code class="ui-kit__token">--nora-space-16</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-16)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>24 px</span>
+            <code class="ui-kit__token">--nora-space-24</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-24)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>32 px</span>
+            <code class="ui-kit__token">--nora-space-32</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-32)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>40 px</span>
+            <code class="ui-kit__token">--nora-space-40</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-40)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>64 px</span>
+            <code class="ui-kit__token">--nora-space-64</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-64)" aria-hidden="true"></div>
+          </li>
+        </ul>
+        <p>Для вертикальной группы используй класс <code>.section-stack</code> и задай интервал через <code>--section-gap</code>. На главной 64 px разделяют блоки внутри группы, 40 px — группы, 24 px — блоки внутри секции «О компании».</p>
+      </section>
+
       <section class="ui-kit__section" aria-labelledby="palette-title">
         <h2 id="palette-title">Основные цвета</h2>
         <ul class="ui-kit__palette" role="list">
@@ -102,11 +149,11 @@
             <div class="ui-kit__examples">
               <div class="ui-kit__example">
                 <span>Обычная</span>
-                <button class="nora-button nora-button--icon" type="button" aria-label="Далее"><img src="/NORA-M/assets/svg/chevron-action.svg" alt="" class="nora-button__chevron"></button>
+                <button class="nora-button nora-button--icon" type="button" aria-label="Далее"><img loading="lazy" src="/NORA-M/assets/svg/chevron-action.svg" alt="" class="nora-button__chevron"></button>
               </div>
               <div class="ui-kit__example">
                 <span>Наведение</span>
-                <button class="nora-button nora-button--icon nora-button--preview-hover" type="button" aria-label="Далее — состояние наведения"><img src="/NORA-M/assets/svg/chevron-action.svg" alt="" class="nora-button__chevron"></button>
+                <button class="nora-button nora-button--icon nora-button--preview-hover" type="button" aria-label="Далее — состояние наведения"><img loading="lazy" src="/NORA-M/assets/svg/chevron-action.svg" alt="" class="nora-button__chevron"></button>
               </div>
             </div>
           </div>
@@ -158,23 +205,23 @@
                 <span>Обычная</span>
                 <div class="ui-kit__examples">
                   <button class="nora-slider-arrow" type="button" aria-label="Предыдущий слайд">
-                    <img src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
+                    <img loading="lazy" src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
                   </button>
                   <button class="nora-slider-arrow nora-slider-arrow--next" type="button" aria-label="Следующий слайд">
-                    <img src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
+                    <img loading="lazy" src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
                   </button>
                 </div>
               </div>
               <div class="ui-kit__example">
                 <span>Наведение</span>
                 <button class="nora-slider-arrow nora-slider-arrow--next nora-slider-arrow--preview-hover" type="button" aria-label="Стрелка слайдера при наведении">
-                  <img src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
+                  <img loading="lazy" src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
                 </button>
               </div>
               <div class="ui-kit__example">
                 <span>Недоступная</span>
                 <button class="nora-slider-arrow" type="button" aria-label="Предыдущий слайд недоступен" disabled>
-                  <img src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
+                  <img loading="lazy" src="/NORA-M/assets/svg/arrow.svg" width="20" height="20" alt="">
                 </button>
               </div>
             </div>
@@ -212,10 +259,12 @@
 
           <div class="ui-kit__group" role="group" aria-label="Точки слайдера">
             <h3>Точки слайдера</h3>
-            <div class="nora-slider-pagination" aria-hidden="true">
-              <span class="nora-slider-pagination__dot nora-slider-pagination__dot--active"></span>
-              <span class="nora-slider-pagination__dot"></span>
-            </div>
+<div class="nora-slider-pagination" aria-hidden="true">
+                <span class="nora-slider-pagination__dot"></span>
+                <span class="nora-slider-pagination__dot"></span>
+                <span class="nora-slider-pagination__dot nora-slider-pagination__dot--active"></span>
+                <span class="nora-slider-pagination__dot"></span>
+</div>
           </div>
 
           <div class="ui-kit__group" role="group" aria-label="Корзина">
@@ -225,8 +274,8 @@
                 <span>Обычная</span>
                 <button class="nora-button nora-button--icon" type="button" aria-label="Добавить в корзину">
                   <span class="nora-button__bag" aria-hidden="true">
-                    <img src="/NORA-M/assets/svg/bag-handle.svg" alt="" class="nora-button__bag-handle">
-                    <img src="/NORA-M/assets/svg/bag-body.svg" alt="" class="nora-button__bag-body">
+                    <img loading="lazy" src="/NORA-M/assets/svg/bag-handle.svg" alt="" class="nora-button__bag-handle">
+                    <img loading="lazy" src="/NORA-M/assets/svg/bag-body.svg" alt="" class="nora-button__bag-body">
                   </span>
                 </button>
               </div>
@@ -234,8 +283,8 @@
                 <span>Наведение</span>
                 <button class="nora-button nora-button--icon nora-button--preview-hover" type="button" aria-label="Добавить в корзину — состояние наведения">
                   <span class="nora-button__bag" aria-hidden="true">
-                    <img src="/NORA-M/assets/svg/bag-handle.svg" alt="" class="nora-button__bag-handle">
-                    <img src="/NORA-M/assets/svg/bag-body.svg" alt="" class="nora-button__bag-body">
+                    <img loading="lazy" src="/NORA-M/assets/svg/bag-handle.svg" alt="" class="nora-button__bag-handle">
+                    <img loading="lazy" src="/NORA-M/assets/svg/bag-body.svg" alt="" class="nora-button__bag-body">
                   </span>
                 </button>
               </div>
@@ -249,9 +298,9 @@
                 <span>Обычная</span>
                 <button class="nora-point" type="button" aria-label="Точка на фото — обычное состояние" aria-pressed="false">
                   <span class="nora-point__tile" aria-hidden="true">
-                    <img src="/NORA-M/assets/svg/point-default.svg" alt="" class="nora-point__default">
-                    <img src="/NORA-M/assets/svg/point-hover.svg" alt="" class="nora-point__hover">
-                    <img src="/NORA-M/assets/svg/point-active.svg" alt="" class="nora-point__active">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-default.svg" alt="" class="nora-point__default">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-hover.svg" alt="" class="nora-point__hover">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-active.svg" alt="" class="nora-point__active">
                   </span>
                 </button>
               </div>
@@ -259,9 +308,9 @@
                 <span>Наведение</span>
                 <button class="nora-point nora-point--preview-hover" type="button" aria-label="Точка на фото — состояние наведения" aria-pressed="false">
                   <span class="nora-point__tile" aria-hidden="true">
-                    <img src="/NORA-M/assets/svg/point-default.svg" alt="" class="nora-point__default">
-                    <img src="/NORA-M/assets/svg/point-hover.svg" alt="" class="nora-point__hover">
-                    <img src="/NORA-M/assets/svg/point-active.svg" alt="" class="nora-point__active">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-default.svg" alt="" class="nora-point__default">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-hover.svg" alt="" class="nora-point__hover">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-active.svg" alt="" class="nora-point__active">
                   </span>
                 </button>
               </div>
@@ -269,9 +318,9 @@
                 <span>Активная</span>
                 <button class="nora-point" type="button" aria-label="Точка на фото — активное состояние" aria-pressed="true">
                   <span class="nora-point__tile" aria-hidden="true">
-                    <img src="/NORA-M/assets/svg/point-default.svg" alt="" class="nora-point__default">
-                    <img src="/NORA-M/assets/svg/point-hover.svg" alt="" class="nora-point__hover">
-                    <img src="/NORA-M/assets/svg/point-active.svg" alt="" class="nora-point__active">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-default.svg" alt="" class="nora-point__default">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-hover.svg" alt="" class="nora-point__hover">
+                    <img loading="lazy" src="/NORA-M/assets/svg/point-active.svg" alt="" class="nora-point__active">
                   </span>
                 </button>
               </div>
@@ -307,7 +356,7 @@
         <div class="ui-kit__example">
           <a class="nora-catalog-link " href="https://nora-m.ru/shop/">
                 Смотреть весь каталог
-                <span><img src="/NORA-M/assets/svg/catalog-chevron.svg" width="16" height="16" alt=""></span>
+                <span><img loading="lazy" src="/NORA-M/assets/svg/catalog-chevron.svg" width="16" height="16" alt=""></span>
               </a>
         </div>
         <div class="ui-kit__examples">
