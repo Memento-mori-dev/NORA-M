@@ -330,11 +330,18 @@ if (hero) {
       panels.classList.add('swiper');
       mobileSlider = new Swiper(panels, {
         initialSlide: activeIndex,
+        autoHeight: true,
+        breakpoints: { 768: { autoHeight: false } },
         spaceBetween: 8,
         speed: reducedMotion.matches ? 0 : 620,
         noSwipingSelector: '.hero__door-slide',
         a11y: false,
-        on: { slideChange: (slider) => selectMobilePage(slider.activeIndex) },
+        on: {
+          slideChange: (slider) => selectMobilePage(slider.activeIndex),
+          breakpoint(slider) {
+            if (!slider.params.autoHeight) slider.wrapperEl.style.removeProperty('height');
+          },
+        },
       });
       selectMobilePage(activeIndex);
       prepareGallery();
@@ -372,6 +379,10 @@ if (hero) {
   });
 
   syncMotion();
+
+  document.fonts.ready.then(() => {
+    if (mobileSlider?.params.autoHeight) mobileSlider.updateAutoHeight();
+  });
 
   if (hasHeroMotion()) {
     timer?.kill();

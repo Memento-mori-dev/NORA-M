@@ -10,6 +10,53 @@
     <main class="ui-kit">
       <h1 class="ui-kit__title">UI Kit НОРА-М</h1>
 
+      <section class="ui-kit__section" aria-labelledby="spacing-title">
+        <h2 id="spacing-title">Отступы мобильной версии</h2>
+        <ul class="ui-kit__spacing" role="list">
+          <li>
+            <span>4 px</span>
+            <code class="ui-kit__token">--nora-space-4</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-4)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>8 px</span>
+            <code class="ui-kit__token">--nora-space-8</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-8)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>12 px</span>
+            <code class="ui-kit__token">--nora-space-12</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-12)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>16 px</span>
+            <code class="ui-kit__token">--nora-space-16</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-16)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>24 px</span>
+            <code class="ui-kit__token">--nora-space-24</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-24)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>32 px</span>
+            <code class="ui-kit__token">--nora-space-32</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-32)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>40 px</span>
+            <code class="ui-kit__token">--nora-space-40</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-40)" aria-hidden="true"></div>
+          </li>
+          <li>
+            <span>64 px</span>
+            <code class="ui-kit__token">--nora-space-64</code>
+            <div class="section-stack ui-kit__spacing-example" style="--section-gap: var(--nora-space-64)" aria-hidden="true"></div>
+          </li>
+        </ul>
+        <p>Для вертикальной группы используй класс <code>.section-stack</code> и задай интервал через <code>--section-gap</code>. На главной 64 px разделяют блоки внутри группы, 40 px — группы, 24 px — блоки внутри секции «О компании».</p>
+      </section>
+
       <section class="ui-kit__section" aria-labelledby="palette-title">
         <h2 id="palette-title">Основные цвета</h2>
         <ul class="ui-kit__palette" role="list">
@@ -177,10 +224,12 @@
 
           <div class="ui-kit__group" role="group" aria-label="Точки слайдера">
             <h3>Точки слайдера</h3>
-            <div class="nora-slider-pagination" aria-hidden="true">
-              <span class="nora-slider-pagination__dot nora-slider-pagination__dot--active"></span>
-              <span class="nora-slider-pagination__dot"></span>
-            </div>
+            {{#> nora-slider-pagination }}
+              {{> nora-slider-dot }}
+              {{> nora-slider-dot }}
+              {{> nora-slider-dot active=true }}
+              {{> nora-slider-dot }}
+            {{/nora-slider-pagination}}
           </div>
 
           <div class="ui-kit__group" role="group" aria-label="Корзина">

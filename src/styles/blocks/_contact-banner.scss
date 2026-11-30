@@ -12,12 +12,12 @@
   background: var(--nora-color-text-primary);
 
   &__content {
-    padding: helpers.rem(32) helpers.rem(16) 0;
+    padding: var(--nora-space-32) var(--nora-space-16) 0;
 
     display: grid;
     align-content: center;
     justify-items: start;
-    gap: helpers.rem(24);
+    gap: var(--nora-space-24);
   }
 
   &__copy {
@@ -25,7 +25,7 @@
     max-width: helpers.rem(510);
 
     display: grid;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
   }
 
   &__title.nora-heading {
@@ -68,7 +68,7 @@
     border-radius: helpers.rem(20);
 
     &__content {
-      padding: helpers.rem(24) helpers.rem(24) helpers.rem(24) clamp(#{helpers.rem(24)}, 4vw, #{helpers.rem(64)});
+      padding: var(--nora-space-24) var(--nora-space-24) var(--nora-space-24) clamp(var(--nora-space-24), 4vw, var(--nora-space-64));
     }
 
     &__title.nora-heading {

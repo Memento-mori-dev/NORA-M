@@ -1,10 +1,10 @@
 @use '../helpers' as helpers;
 
 .popular-categories {
-  margin-top: helpers.rem(32);
+  margin-top: var(--nora-space-32);
 
   display: grid;
-  gap: helpers.rem(16);
+  gap: var(--nora-space-16);
 
   color: var(--nora-color-text-primary);
 
@@ -15,7 +15,7 @@
 
     display: grid;
     grid-template-columns: minmax(0, 461fr) minmax(0, 462fr) minmax(0, 461fr);
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
   }
 
   &__tiles {
@@ -26,7 +26,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
 
     list-style: none;
   }
@@ -41,7 +41,7 @@
 
     position: relative;
 
-    padding: helpers.rem(16);
+    padding: var(--nora-space-16);
 
     display: flex;
     flex-direction: column;
@@ -147,7 +147,7 @@
     }
 
     &__tile {
-      padding: helpers.rem(12);
+      padding: var(--nora-space-12);
     }
 
     &__illustration img {
@@ -279,7 +279,7 @@
     &__tile {
       min-height: helpers.rem(60);
 
-      padding: helpers.rem(8) helpers.rem(16) helpers.rem(8) helpers.rem(9);
+      padding: var(--nora-space-8) var(--nora-space-16) var(--nora-space-8) helpers.rem(9);
 
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) helpers.rem(20);
@@ -298,7 +298,7 @@
     }
 
     &__tiles:first-child > &__tile:first-child {
-      padding-inline-start: helpers.rem(8);
+      padding-inline-start: var(--nora-space-8);
     }
 
     &__illustration {
@@ -321,7 +321,7 @@
       width: auto;
       height: auto;
 
-      padding-inline-end: helpers.rem(16);
+      padding-inline-end: var(--nora-space-16);
 
       place-items: center end;
 

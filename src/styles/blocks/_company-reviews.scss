@@ -6,7 +6,7 @@ $slide-gap: helpers.rem(8);
   padding-block: helpers.rem(48) helpers.rem(38);
 
   display: grid;
-  gap: helpers.rem(24);
+  gap: var(--nora-space-24);
 
   color: var(--nora-color-text-primary);
 
@@ -16,7 +16,7 @@ $slide-gap: helpers.rem(8);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
   }
 
   &__archive--mobile {
@@ -60,12 +60,12 @@ $slide-gap: helpers.rem(8);
     width: 100%;
     min-width: 0;
 
-    padding: helpers.rem(24);
+    padding: var(--nora-space-24);
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
 
     border-radius: helpers.rem(20);
     background: var(--nora-color-background-canvas);
@@ -95,7 +95,7 @@ $slide-gap: helpers.rem(8);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: helpers.rem(16);
+    column-gap: var(--nora-space-16);
   }
 
   &__avatar {
@@ -137,13 +137,13 @@ $slide-gap: helpers.rem(8);
 
   &__controls {
     display: flex;
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
   }
 
   @include helpers.tablet {
     &__byline {
       grid-template-columns: auto minmax(0, 1fr);
-      row-gap: helpers.rem(4);
+      row-gap: var(--nora-space-4);
     }
 
     &__date {
@@ -159,14 +159,14 @@ $slide-gap: helpers.rem(8);
     padding: 0;
 
     grid-template-columns: minmax(0, 1fr);
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
 
     &__header {
       display: contents;
     }
 
     &__title {
-      margin-block-end: helpers.rem(8);
+      margin-block-end: var(--nora-space-8);
     }
 
     &__archive--wide {
@@ -204,39 +204,8 @@ $slide-gap: helpers.rem(8);
       display: none;
     }
 
-    &__pagination.nora-slider-pagination:not(:empty) {
-      height: helpers.rem(8);
-
+    &__pagination.nora-slider-pagination:not(:empty, .swiper-pagination-lock) {
       display: flex;
-      gap: 0;
-    }
-
-    &__pagination .nora-slider-pagination__dot {
-      width: helpers.rem(24);
-      height: helpers.rem(24);
-
-      display: grid;
-      place-items: center;
-
-      background: transparent;
-
-      &::before {
-        width: helpers.rem(6);
-        height: helpers.rem(6);
-
-        border-radius: 50%;
-        background: var(--nora-color-text-primary);
-
-        content: '';
-        opacity: .2;
-      }
-
-      &--active::before {
-        width: helpers.rem(8);
-        height: helpers.rem(8);
-
-        opacity: 1;
-      }
     }
   }
 }

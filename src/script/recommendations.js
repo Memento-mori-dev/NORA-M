@@ -1,5 +1,6 @@
 import './nora-card-actions.js';
 import { getSliderNavigation } from './nora-slider-navigation.js';
+import { getSliderPagination } from './nora-slider-pagination.js';
 import Swiper from '../vendor/swiper/swiper-bundle.min.js';
 
 const section = document.querySelector('.recommendations');
@@ -28,10 +29,7 @@ if (section) {
       grid: { rows: isMobile ? 2 : 1, fill: 'row' },
       spaceBetween: 8,
       speed: reduceMotion.matches ? 0 : 400,
-      pagination: {
-        el: paginationElement,
-        clickable: true,
-      },
+      pagination: getSliderPagination(paginationElement),
       navigation,
     });
   }

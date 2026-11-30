@@ -31,14 +31,23 @@
     // font
     --font-family: '';
 
+    --nora-space-4: #{rem(4)};
+    --nora-space-8: #{rem(8)};
+    --nora-space-12: #{rem(12)};
+    --nora-space-16: #{rem(16)};
+    --nora-space-24: #{rem(24)};
+    --nora-space-32: #{rem(32)};
+    --nora-space-40: #{rem(40)};
+    --nora-space-64: #{rem(64)};
+
     // width and padding
     --header-bottom-height: calc(#{rem(64)} + env(safe-area-inset-bottom, 0px));
     --layout-breakpoint: #{rem($desktop-min-width)};
     --container-width: #{rem($desktop-max-width)};
     --content-max-width: #{rem(1400)};
-    --section-inner-gutter: #{rem(16)};
+    --section-inner-gutter: var(--nora-space-16);
     --section-outer-gutter: clamp(0rem, (100% - var(--content-max-width) - 2 * var(--section-inner-gutter)) / 2, #{rem(8)});
-    --container-padding-x: #{phone-vw(16)};
+    --container-padding-x: var(--section-inner-gutter);
 
     // animation
     --transition-duration: .2s;

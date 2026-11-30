@@ -1,16 +1,16 @@
 @use '../helpers' as helpers;
 
 .brand-lines {
-  margin-bottom: helpers.rem(32);
+  margin-bottom: var(--nora-space-32);
 
   &__slider {
-    margin-top: helpers.rem(24);
+    margin-top: var(--nora-space-24);
   }
 
   &__cards.swiper-wrapper {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
   }
 
   &__card {
@@ -30,7 +30,7 @@
     position: absolute;
     inset: 0;
 
-    padding: helpers.rem(24);
+    padding: var(--nora-space-24);
 
     border-radius: inherit;
     background: var(--nora-color-category-preview);
@@ -64,12 +64,12 @@
     position: absolute;
     inset: 0;
 
-    padding: helpers.rem(24);
+    padding: var(--nora-space-24);
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
 
     border: helpers.rem(1) solid var(--nora-color-border-subtle-translucent);
     border-radius: inherit;
@@ -97,7 +97,7 @@
   }
 
   &__description {
-    margin: helpers.rem(16) 0 0;
+    margin: var(--nora-space-16) 0 0;
 
     font: 400 #{helpers.rem(14)} / 1.4 'Onest', Arial, sans-serif;
   }
@@ -107,7 +107,7 @@
 
     display: flex;
     flex-wrap: wrap;
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
   }
 
   @include helpers.tablet-layout {
@@ -119,16 +119,12 @@
   }
 
   @include helpers.mobile {
-    margin-bottom: helpers.rem(16);
+    margin-bottom: var(--nora-space-16);
 
-    padding-inline: helpers.rem(16);
-
-    &__title {
-      @include helpers.visually-hidden;
-    }
+    padding-inline: var(--section-inner-gutter);
 
     &__slider {
-      margin-top: 0;
+      margin-block-start: var(--nora-space-16);
     }
 
     &__cards.swiper-wrapper {
@@ -143,7 +139,7 @@
       height: auto;
       min-height: 0;
 
-      padding: helpers.rem(8) helpers.rem(8) helpers.rem(16);
+      padding: var(--nora-space-8) var(--nora-space-8) var(--nora-space-16);
 
       display: flex;
       flex-direction: column;
@@ -174,7 +170,7 @@
     }
 
     &__name.nora-heading {
-      margin: helpers.rem(24) helpers.rem(8) helpers.rem(8);
+      margin: var(--nora-space-24) var(--nora-space-8) var(--nora-space-8);
 
       color: var(--nora-color-text-primary);
 
@@ -184,11 +180,11 @@
     &__card &__panel {
       position: static;
 
-      padding: 0 helpers.rem(8);
+      padding: 0 var(--nora-space-8);
 
       display: flex;
       flex: 1;
-      gap: helpers.rem(24);
+      gap: var(--nora-space-24);
 
       border: 0;
 
@@ -207,7 +203,7 @@
       max-width: none;
 
       .nora-chip {
-        padding: helpers.rem(6) helpers.rem(12);
+        padding: helpers.rem(6) var(--nora-space-12);
 
         font-size: helpers.rem(14);
       }
@@ -217,9 +213,8 @@
       }
     }
 
-    &__pagination.nora-slider-pagination {
-      min-height: helpers.rem(8);
-      margin-top: helpers.rem(16);
+    &__pagination.nora-slider-pagination:not(.swiper-pagination-lock) {
+      margin-top: var(--nora-space-16);
 
       display: flex;
     }

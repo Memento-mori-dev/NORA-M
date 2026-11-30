@@ -28,6 +28,7 @@ if (menu && trigger) {
   const mobileLayout = window.matchMedia(`(width < ${breakpoint})`);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const { ease, duration } = menuSlide;
+  const desktopCloseSpeed = 2.5;
   let isOpen = false;
   let activeCategory = null;
   let submenuLabels;
@@ -163,7 +164,7 @@ if (menu && trigger) {
       submenuLabels.progress(1).pause();
       promoIntro.progress(1).pause();
     } else {
-      secondarySlide.play();
+      secondarySlide.timeScale(1).play();
       submenuLabels.play();
       promoIntro.play();
     }
@@ -182,7 +183,7 @@ if (menu && trigger) {
     promoIntro?.pause();
 
     if (!reducedMotion.matches && secondarySlide.progress() > 0) {
-      secondarySlide.reverse();
+      secondarySlide.timeScale(isOpen ? 1 : desktopCloseSpeed).reverse();
     } else {
       secondarySlide.pause(0, true);
       finishDesktopSubmenuClose();
@@ -198,8 +199,11 @@ if (menu && trigger) {
 
   function closePrimary() {
     const slide = mobileLayout.matches ? mobileSlide : primarySlide;
-    if (slide.progress() > 0 && !reducedMotion.matches) slide.reverse();
-    else finishClose();
+    if (slide.progress() > 0 && !reducedMotion.matches) {
+      slide.timeScale(mobileLayout.matches ? 1 : desktopCloseSpeed).reverse();
+    } else {
+      finishClose();
+    }
   }
 
   function finishClose() {
@@ -243,7 +247,7 @@ if (menu && trigger) {
         slide.progress(1).pause();
         primaryLabels.progress(1).pause();
       } else {
-        slide.play();
+        slide.timeScale(1).play();
         primaryLabels.play();
       }
     } else {

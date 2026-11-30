@@ -3,9 +3,9 @@
 $wide-height: helpers.rem(345);
 
 .wholesale-section {
-  margin-block: helpers.rem(32);
+  margin-block: var(--nora-space-32);
 
-  padding: helpers.rem(32) var(--section-inner-gutter);
+  padding: var(--nora-space-32) var(--section-inner-gutter);
 
   border-radius: helpers.rem(10);
   background: var(--nora-color-background-pressed);
@@ -27,17 +27,17 @@ $wide-height: helpers.rem(345);
   max-inline-size: var(--content-max-width);
 
   display: grid;
-  gap: helpers.rem(8);
+  gap: var(--nora-space-8);
 
   &__panel {
     overflow: hidden;
 
-    padding: helpers.rem(16);
+    padding: var(--nora-space-16);
 
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: helpers.rem(24);
+    gap: var(--nora-space-24);
 
     border-radius: var(--wholesale-banner-radius);
     background: var(--nora-color-background-wholesale);
@@ -48,7 +48,7 @@ $wide-height: helpers.rem(345);
 
   &__copy {
     display: grid;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
   }
 
   &__label,
@@ -112,7 +112,7 @@ $wide-height: helpers.rem(345);
       box-sizing: border-box;
       min-height: $wide-height;
 
-      padding: helpers.rem(24);
+      padding: var(--nora-space-24);
 
       justify-content: space-between;
     }
@@ -145,9 +145,9 @@ $wide-height: helpers.rem(345);
 
   @include helpers.tablet-above {
     &__panel {
-      padding: helpers.rem(32);
+      padding: var(--nora-space-32);
 
-      gap: helpers.rem(32);
+      gap: var(--nora-space-32);
     }
 
     &__copy {

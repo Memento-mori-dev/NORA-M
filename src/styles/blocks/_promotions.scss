@@ -4,7 +4,7 @@
   padding-top: helpers.rem(48);
 
   display: grid;
-  gap: helpers.rem(24);
+  gap: var(--nora-space-24);
 
   color: var(--nora-color-text-primary);
 
@@ -12,7 +12,7 @@
 
   &__header {
     display: flex;
-    gap: helpers.rem(24);
+    gap: var(--nora-space-24);
     align-items: end;
     justify-content: space-between;
   }
@@ -22,7 +22,7 @@
     max-width: helpers.rem(600);
 
     display: grid;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
   }
 
   &__title {
@@ -44,7 +44,7 @@
 
   &__controls {
     display: flex;
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
   }
 
   &__pagination:empty {
@@ -60,7 +60,7 @@
   @include helpers.mobile {
     padding-top: 0;
 
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
 
     &__header {
       display: contents;
@@ -97,15 +97,15 @@
 .promotions__slider:not(.swiper-initialized) .promotions__cards {
   display: flex;
   flex-wrap: wrap;
-  gap: helpers.rem(8);
+  gap: var(--nora-space-8);
 }
 
 .promotion-card {
   min-width: 0;
-  padding: helpers.rem(8) helpers.rem(8) helpers.rem(24);
+  padding: var(--nora-space-8) var(--nora-space-8) var(--nora-space-24);
 
   flex-direction: column;
-  gap: helpers.rem(24);
+  gap: var(--nora-space-24);
 
   border: helpers.rem(1) solid var(--nora-color-border-subtle-translucent);
   border-radius: helpers.rem(20);
@@ -144,17 +144,17 @@
 
     width: 100%;
     max-width: helpers.rem(648);
-    padding-inline: helpers.rem(16);
+    padding-inline: var(--nora-space-16);
 
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: helpers.rem(24);
+    gap: var(--nora-space-24);
   }
 
   &__copy {
     display: grid;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
   }
 
   &__title.nora-heading {
@@ -168,30 +168,30 @@
 
     display: flex;
     flex-wrap: wrap;
-    gap: helpers.rem(12);
+    gap: var(--nora-space-12);
     align-items: center;
     justify-content: space-between;
   }
 
   @include helpers.mobile {
-    padding-bottom: helpers.rem(16);
+    padding-bottom: var(--nora-space-16);
 
     border-radius: helpers.rem(16);
 
     &__media {
       height: auto;
 
-      aspect-ratio: 340 / 229;
+      aspect-ratio: 325 / 220;
     }
 
     &__body {
-      padding-inline: helpers.rem(8);
+      padding-inline: var(--nora-space-8);
 
-      gap: helpers.rem(16);
+      gap: var(--nora-space-16);
     }
 
     &__copy {
-      gap: helpers.rem(8);
+      gap: var(--nora-space-8);
     }
 
     &__title.nora-heading {
@@ -202,7 +202,7 @@
 
     &__footer {
       flex-direction: column;
-      gap: helpers.rem(16);
+      gap: var(--nora-space-16);
       align-items: start;
     }
   }

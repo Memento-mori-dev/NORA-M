@@ -2,7 +2,7 @@
 
 .partners {
   &__slider {
-    margin-top: helpers.rem(24);
+    margin-top: var(--nora-space-24);
   }
 
   &__list {
@@ -21,7 +21,7 @@
 
   @include helpers.mobile {
     &__slider.swiper {
-      margin-top: helpers.rem(16);
+      margin-top: var(--nora-space-16);
       margin-inline: calc(-1 * var(--container-padding-x));
 
       padding-inline-start: var(--container-padding-x);

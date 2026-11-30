@@ -11,32 +11,40 @@
     {{> catalog-menu}}
 
     <main>
-      {{> hero }}
-      <div class="container">
-        {{> popular-categories }}
-        {{> recommendations }}
-        {{> promotions }}
-      </div>
-      {{> ready-solutions }}
-      <div class="brand-showcase">
-        <div class="about-company-section">
-          {{> about-company }}
+      <div class="section-stack home-sections">
+        <div class="section-stack home-sections__intro">
+          {{> hero }}
+          <div class="section-stack home-sections__content">
+            <div class="container section-stack">
+              {{> popular-categories }}
+              {{> recommendations }}
+              {{> promotions }}
+            </div>
+            {{> ready-solutions }}
+          </div>
         </div>
-        {{> company-facts }}
-        {{> brand-lines }}
-        {{> partners }}
-      </div>
-      <div class="container">
-        {{> company-reviews }}
-        {{> contact-banner }}
-        {{> useful-materials }}
-        {{> company-news }}
-      </div>
-      <div class="wholesale-section">
-        {{> wholesale-banner }}
-      </div>
-      <div class="container">
-        {{> company-approach }}
+        <div class="brand-showcase section-stack home-sections__brands">
+          <div class="about-company-section">
+            {{> about-company }}
+          </div>
+          {{> company-facts }}
+          {{> brand-lines }}
+          {{> partners }}
+        </div>
+        <div class="container section-stack home-sections__content">
+          <div class="section-stack home-sections__reviews">
+            {{> company-reviews }}
+            {{> contact-banner }}
+          </div>
+          {{> useful-materials }}
+          {{> company-news }}
+        </div>
+        <div class="wholesale-section">
+          {{> wholesale-banner }}
+        </div>
+        <div class="container">
+          {{> company-approach }}
+        </div>
       </div>
     </main>
 

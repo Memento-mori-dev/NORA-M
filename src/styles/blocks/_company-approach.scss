@@ -1,11 +1,11 @@
 @use '../helpers' as helpers;
 
 .company-approach {
-  margin-block: helpers.rem(32);
+  margin-block: var(--nora-space-32);
 
   display: grid;
   justify-items: start;
-  gap: helpers.rem(24);
+  gap: var(--nora-space-24);
 
   color: var(--nora-color-text-primary);
 
@@ -16,7 +16,7 @@
     max-width: helpers.rem(1048);
 
     display: grid;
-    gap: helpers.rem(16);
+    gap: var(--nora-space-16);
   }
 
   &__title.nora-heading {

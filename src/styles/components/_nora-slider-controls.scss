@@ -50,33 +50,3 @@
     transition: none;
   }
 }
-
-.nora-slider-pagination {
-  display: flex;
-  gap: helpers.rem(4);
-  align-items: center;
-  justify-content: center;
-
-  &.swiper-pagination-lock {
-    display: none;
-  }
-
-  &__dot {
-    width: helpers.rem(6);
-    height: helpers.rem(6);
-    padding: 0;
-
-    border: 0;
-    border-radius: 50%;
-    background: var(--nora-color-border-strong);
-
-    cursor: pointer;
-  }
-
-  &__dot--active {
-    width: helpers.rem(8);
-    height: helpers.rem(8);
-
-    background: var(--nora-color-text-primary);
-  }
-}

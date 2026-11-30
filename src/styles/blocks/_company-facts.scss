@@ -1,7 +1,7 @@
 @use '../helpers' as helpers;
 
 .company-facts {
-  margin-block-end: helpers.rem(32);
+  margin-block-end: var(--nora-space-32);
 
   &__list {
     position: relative;
@@ -11,7 +11,7 @@
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 274fr) minmax(0, 273fr)) minmax(0, 274fr);
-    gap: helpers.rem(8);
+    gap: var(--nora-space-8);
 
     list-style: none;
 
@@ -71,7 +71,7 @@
   }
 
   &__description {
-    margin: helpers.rem(8) 0 0;
+    margin: var(--nora-space-8) 0 0;
 
     color: var(--nora-color-text-secondary);
 
@@ -85,7 +85,7 @@
   }
 
   @include helpers.mobile {
-    margin-block-end: helpers.rem(24);
+    margin-block-end: var(--nora-space-24);
 
     padding-inline: var(--section-inner-gutter);
 
@@ -117,7 +117,7 @@
       }
 
       &:first-child {
-        --divider-offset: #{helpers.rem(16)};
+        --divider-offset: var(--nora-space-16);
       }
     }
 

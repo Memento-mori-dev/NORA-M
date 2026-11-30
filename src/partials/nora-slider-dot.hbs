@@ -1,0 +1,5 @@
+{{#if label}}
+<button class="nora-slider-pagination__dot" type="button" aria-label="{{label}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"></button>
+{{else}}
+<span class="nora-slider-pagination__dot{{#if active}} nora-slider-pagination__dot--active{{/if}}"></span>
+{{/if}}

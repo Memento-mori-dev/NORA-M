@@ -133,8 +133,8 @@
 @include helpers.mobile {
   .nora-card-action,
   .nora-cart-button {
-    width: helpers.phone-vw(32);
-    height: helpers.phone-vw(32);
+    width: helpers.rem(32);
+    height: helpers.rem(32);
   }
 
   .nora-cart-button {

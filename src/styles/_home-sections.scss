@@ -1,0 +1,81 @@
+@use 'helpers' as helpers;
+
+.home-sections {
+  --home-section-gap: #{helpers.rem(80)};
+  --section-gap: var(--home-section-gap);
+
+  padding-block-end: var(--section-gap);
+
+  &__intro,
+  &__brands {
+    --section-gap: var(--nora-space-32);
+  }
+
+  &__content {
+    --section-gap: var(--home-section-gap);
+  }
+
+  &__reviews {
+    --section-gap: #{helpers.rem(70)};
+  }
+
+  .hero {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: helpers.rem(1920);
+  }
+
+  .popular-categories,
+  .brand-showcase {
+    margin-block-start: 0;
+  }
+
+  .recommendations,
+  .promotions,
+  .ready-solutions,
+  .about-company,
+  .company-reviews,
+  .useful-materials,
+  .company-news,
+  .company-approach {
+    padding-block: 0;
+  }
+
+  .about-company,
+  .company-facts,
+  .brand-lines,
+  .useful-materials {
+    margin-block-end: 0;
+  }
+
+  .contact-banner,
+  .wholesale-section,
+  .company-approach {
+    margin-block: 0;
+  }
+
+  @include helpers.mobile {
+    --home-section-gap: var(--nora-space-64);
+    --section-gap: var(--nora-space-40);
+
+    &__intro {
+      --section-gap: var(--nora-space-40);
+    }
+
+    &__brands {
+      --section-gap: var(--nora-space-24);
+
+      padding-block: var(--nora-space-32);
+    }
+
+    &__reviews {
+      --section-gap: var(--home-section-gap);
+    }
+  }
+}
+
+@include helpers.mobile {
+  .page-with-header:has(main > .home-sections) > .header {
+    margin-block-end: var(--nora-space-16);
+  }
+}

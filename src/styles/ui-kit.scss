@@ -7,9 +7,11 @@
 @use 'normalize';
 @use 'fonts';
 @use 'variables';
+@use 'utils';
 @use 'helpers' as helpers;
 @use 'components/nora-icon-link';
 @use 'components/nora-slider-controls';
+@use 'components/nora-slider-pagination';
 @use 'components/nora-promotion-badge';
 @use 'components/nora-disclosure-toggle';
 @use 'components/nora-section-title';
@@ -62,6 +64,39 @@
       font-size: helpers.rem(20);
       font-weight: 500;
       line-height: normal;
+    }
+  }
+
+  &__spacing {
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, #{helpers.rem(120)}), 1fr));
+    gap: var(--nora-space-16);
+
+    list-style: none;
+
+    li {
+      padding: var(--nora-space-12);
+
+      display: grid;
+      gap: var(--nora-space-8);
+      align-content: start;
+
+      border: helpers.rem(1) solid var(--nora-color-border-subtle);
+      border-radius: helpers.rem(10);
+    }
+  }
+
+  &__spacing-example {
+    &::before,
+    &::after {
+      height: var(--nora-space-8);
+
+      border-radius: helpers.rem(2);
+      background: var(--nora-color-border-strong);
+      content: '';
     }
   }
 

@@ -10,6 +10,12 @@
 
 
 
+.section-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--section-gap, #{rem(80)});
+}
+
 .visually-hidden{
     @include visually-hidden;
 }
