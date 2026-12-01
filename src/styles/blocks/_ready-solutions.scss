@@ -36,12 +36,13 @@
     --swiper-wrapper-transition-timing-function: var(--transition-easing);
 
     margin-block-start: var(--nora-space-24);
-    margin-inline: calc(-1 * var(--slider-bleed));
 
     @include helpers.mobile-above {
       --slider-bleed: max(var(--container-padding-x), (100cqw - var(--content-max-width)) / 2);
 
       overflow: clip visible;
+
+      margin-inline: calc(-1 * var(--slider-bleed));
     }
   }
 
@@ -397,9 +398,16 @@
     }
 
     &__slider.swiper {
-      padding-block-start: calc(var(--nora-space-24) - #{helpers.rem(1)});
+      padding-block-start: var(--nora-space-24);
 
-      border-block-start: helpers.rem(1) solid var(--nora-color-border-strong);
+      &::before {
+        position: absolute;
+        inset: 0 var(--container-padding-x) auto;
+
+        border-block-start: helpers.rem(1) solid var(--nora-color-border-strong);
+
+        content: '';
+      }
     }
 
     &__card.swiper-slide {

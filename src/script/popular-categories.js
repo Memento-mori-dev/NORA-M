@@ -104,18 +104,8 @@ if (categories) {
       window.requestAnimationFrame(updatePreview);
     });
 
-    tile.addEventListener('focusin', (event) => {
-      if (event.target.matches(':focus-visible')) selectTile(tile);
-    });
-
-    tile.addEventListener('click', (event) => {
-      if (wideLayout.matches && !event.target.closest('a')) {
-        if (window.matchMedia('(any-hover: none)').matches) {
-          categories.querySelector('.popular-categories__tile.is-selected')?.classList.remove('is-selected');
-          tile.classList.add('is-selected');
-        }
-        selectTile(tile);
-      }
+    tile.addEventListener('focus', () => {
+      if (tile.matches(':focus-visible')) selectTile(tile);
     });
   });
 

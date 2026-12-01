@@ -22,13 +22,6 @@
   @include helpers.mobile {
     &__slider.swiper {
       margin-top: var(--nora-space-16);
-      margin-inline: calc(-1 * var(--container-padding-x));
-
-      padding-inline-start: var(--container-padding-x);
-    }
-
-    .nora-partner-card.swiper-slide {
-      width: helpers.rem(188);
     }
   }
 }

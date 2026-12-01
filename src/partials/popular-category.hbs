@@ -1,11 +1,13 @@
-<li class="popular-categories__tile{{#if wide}} popular-categories__tile--wide{{/if}}{{#if desktopOnly}} popular-categories__tile--desktop-only{{/if}}" data-category="{{image}}">
-  <span class="popular-categories__count">{{count}}</span>
-  <picture class="popular-categories__illustration">
-    {{#unless desktopOnly}}
-      <source media="(width &lt; 48rem)" srcset="/src/assets/popular-categories/{{image}}-mobile.svg">
-    {{/unless}}
-    <img loading="lazy" src="/src/assets/popular-categories/{{image}}.svg" alt="">
-  </picture>
-  <span class="popular-categories__name">{{name}}</span>
-  {{> nora-icon-link className="popular-categories__action" href=href label=name }}
+<li class="popular-categories__item{{#if wide}} popular-categories__item--wide{{/if}}{{#if desktopOnly}} popular-categories__item--desktop-only{{/if}}">
+  <a class="popular-categories__tile" href="{{href}}" data-category="{{image}}">
+    <span class="popular-categories__count">{{count}}</span>
+    <picture class="popular-categories__illustration">
+      {{#unless desktopOnly}}
+        <source media="(width &lt; 48rem)" srcset="/src/assets/popular-categories/{{image}}-mobile.svg">
+      {{/unless}}
+      <img loading="lazy" src="/src/assets/popular-categories/{{image}}.svg" alt="">
+    </picture>
+    <span class="popular-categories__name">{{name}}</span>
+    <span class="nora-icon-link popular-categories__action" aria-hidden="true"><span class="nora-icon-link__icon"></span></span>
+  </a>
 </li>

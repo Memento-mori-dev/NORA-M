@@ -62,6 +62,31 @@
     --home-section-gap: var(--nora-space-64);
     --section-gap: var(--nora-space-40);
 
+    &__slider.swiper {
+      box-sizing: border-box;
+      margin-inline: calc(-1 * var(--container-padding-x));
+
+      inline-size: calc(100% + 2 * var(--container-padding-x));
+
+      padding-inline: var(--container-padding-x);
+    }
+
+    &__slider-page {
+      height: auto;
+
+      > ul {
+        margin: 0;
+
+        padding: 0;
+
+        display: grid;
+        grid-template-columns: repeat(var(--slider-page-columns), minmax(0, 1fr));
+        gap: var(--nora-space-8);
+
+        list-style: none;
+      }
+    }
+
     &__intro {
       --section-gap: var(--nora-space-40);
 

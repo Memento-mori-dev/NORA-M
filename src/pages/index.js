@@ -1,4 +1,5 @@
 import '../main.js';
+import '../script/home-slider-edges.js';
 import '../script/hero.js';
 import '../script/popular-categories.js';
 import '../script/recommendations.js';

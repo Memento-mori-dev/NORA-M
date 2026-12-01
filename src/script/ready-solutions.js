@@ -16,7 +16,7 @@ if (section) {
   const swiper = new Swiper(slider, {
     slidesPerView: 'auto',
     normalizeSlideIndex: false,
-    slidesOffsetBefore: () => -parseFloat(getComputedStyle(slider).marginInlineStart),
+    slidesOffsetBefore: () => mobile.matches ? 0 : -parseFloat(getComputedStyle(slider).marginInlineStart),
     spaceBetween: 8,
     speed: getSpeed(),
     autoHeight: true,
