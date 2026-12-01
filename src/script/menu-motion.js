@@ -5,6 +5,8 @@ gsap.registerPlugin(CustomEase);
 
 export const menuSlide = { duration: 0.65, ease: CustomEase.create('catalog-slide', '.22,.65,.22,1') };
 
+export const desktopCloseSpeed = 2.5;
+
 export function revealMenuLabels(timeline, labels, start, stagger) {
   return timeline.fromTo(
     labels,

@@ -35,8 +35,11 @@
 
     <div class="header__bottom">
       <button class="header__menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-navigation">
-        <img class="header__menu-icon" src="/src/assets/header/mobile-menu.svg" alt="">
-        <img src="/src/assets/header/mobile-menu-close.svg" alt="">
+        <span class="header__menu-icons" aria-hidden="true">
+          <img class="header__menu-icon" src="/src/assets/header/mobile-menu.svg" alt="">
+          <img src="/src/assets/header/mobile-menu-close.svg" alt="">
+        </span>
+        <span class="header__menu-label">Меню</span>
       </button>
 
       <button class="header__catalog" type="button" aria-expanded="false" aria-controls="catalog-menu">
@@ -54,6 +57,7 @@
       <div class="header__drawer">
         <div class="header__drawer-shade" aria-hidden="true"></div>
         <div class="header__navigation" id="header-navigation">
+          <button class="header__drawer-close" type="button" aria-label="Закрыть навигацию"><span class="catalog-menu__close-icon" aria-hidden="true"></span></button>
           <div class="header__navigation-scroll">
             <nav class="header__links" aria-label="Основная навигация">
               <a href="https://nora-m.ru/o-kompanii/">О компании</a>
@@ -88,12 +92,14 @@
       </div>
 
       <div class="header__utilities">
+        <div class="header__tablet-menu-slot"></div>
         <div class="header__contact" data-da=".header__navigation-scroll">
           <span>Пн–Пт 9:00–18:00</span>
           <a href="tel:+74951184018">+7 (495) 118-40-18</a>
         </div>
 
         <div class="header__actions header__utility-actions">
+          <div class="header__tablet-search-slot"></div>
           <span class="header__account-slot"></span>
           <a class="header__button" href="https://nora-m.ru/shop/compare/" aria-label="Сравнение">
             <img class="header__utility-icon header__compare-icon" src="/src/assets/header/desktop-compare.svg" alt="">

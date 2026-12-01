@@ -1,5 +1,5 @@
 import gsap from '../vendor/gsap/index.js';
-import { menuSlide, revealMenuLabels, revealMenuShade } from './menu-motion.js';
+import { desktopCloseSpeed, menuSlide, revealMenuLabels, revealMenuShade } from './menu-motion.js';
 import { bindTouchPress } from './touch-press.js';
 import { catalogGroups } from '../data/catalog-menu.js';
 
@@ -28,7 +28,6 @@ if (menu && trigger) {
   const mobileLayout = window.matchMedia(`(width < ${breakpoint})`);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const { ease, duration } = menuSlide;
-  const desktopCloseSpeed = 2.5;
   let isOpen = false;
   let activeCategory = null;
   let submenuLabels;
