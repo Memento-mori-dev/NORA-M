@@ -20,7 +20,8 @@ if (slider) {
     speed: getTransitionSpeed(),
     autoplay: {
       enabled: !reducedMotion.matches,
-      delay: 6000,
+      delay: 1500,
+      waitForTransition: false,
       disableOnInteraction: false,
       pauseOnMouseEnter: true,
     },

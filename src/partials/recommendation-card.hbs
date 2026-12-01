@@ -7,6 +7,9 @@
         <div class="swiper-slide recommendation-card__slide"><img class="recommendation-card__image" src="/src/assets/{{#if assetDirectory}}{{assetDirectory}}{{else}}recommendations{{/if}}/{{image}}.png?webp" loading="lazy" alt=""></div>
       </div>
     </div>
+    {{#if newBadge}}
+      <span class="recommendation-card__new-badge">Новинка</span>
+    {{/if}}
     <div class="recommendation-card__actions">
       {{> nora-compare-button }}
       {{> nora-favorite-button }}

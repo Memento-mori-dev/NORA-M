@@ -1,0 +1,60 @@
+@use '../helpers' as helpers;
+@use 'icon-link-motion';
+
+.nora-arrow-link {
+  display: inline-flex;
+  gap: helpers.rem(12);
+  align-items: center;
+
+  color: var(--nora-color-text-primary);
+
+  font: 500 #{helpers.rem(14)} / 1.4 'Onest', Arial, sans-serif;
+  text-decoration: none;
+
+  transition: color var(--transition-duration) var(--transition-easing);
+
+  &__icon {
+    overflow: hidden;
+
+    position: relative;
+
+    width: helpers.rem(32);
+    height: helpers.rem(32);
+
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+
+    border-radius: helpers.rem(9);
+
+    isolation: isolate;
+
+    @include icon-link-motion.layers;
+
+    img {
+      transform: rotate(-90deg);
+    }
+
+    @include helpers.mobile {
+      display: none;
+    }
+  }
+
+  @media (any-hover: hover) {
+    &:hover:not(:active) {
+      color: var(--nora-color-brand-accent);
+    }
+
+    &:hover &__icon {
+      @include icon-link-motion.hover;
+    }
+  }
+
+  &:focus-visible &__icon {
+    @include icon-link-motion.hover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

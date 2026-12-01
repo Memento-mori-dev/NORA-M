@@ -1,5 +1,14 @@
 @use '../helpers' as helpers;
 
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/src/assets/recommendations/new-badge-inter-tight.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+041D, U+0430, U+0432, U+0438, U+043A, U+043D, U+043E;
+}
+
 .recommendation-card {
   min-width: 0;
   height: auto;
@@ -31,6 +40,25 @@
 
   }
 
+  &__new-badge {
+    position: absolute;
+    top: var(--nora-space-8);
+    left: var(--nora-space-8);
+    z-index: 2;
+
+    width: helpers.rem(64);
+    height: helpers.rem(24);
+
+    display: grid;
+    place-items: center;
+
+    border-radius: helpers.rem(4);
+    background: var(--nora-color-text-primary);
+    color: var(--nora-color-background-canvas);
+
+    font: 500 #{helpers.rem(12)} / 1.4 'Inter Tight', 'Onest', Arial, sans-serif;
+  }
+
   &__gallery {
     width: 100%;
     height: 100%;
@@ -50,6 +78,7 @@
 
     object-fit: contain;
     mix-blend-mode: multiply;
+    transition: transform var(--transition-duration) var(--transition-easing);
   }
 
   &__media--closer &__image {
@@ -84,6 +113,10 @@
   }
 
   @media (any-hover: hover) {
+    &:hover &__image {
+      transform: scale(1.05);
+    }
+
     &:hover &__actions,
     &:hover &__indicators,
     &:hover &__bag {
@@ -268,6 +301,14 @@
       pointer-events: auto;
     }
 
+    &__new-badge {
+      left: var(--nora-space-4);
+
+      max-width: calc(100% - #{helpers.rem(78)});
+
+      font-size: clamp(#{helpers.rem(11)}, 3.5vw, #{helpers.rem(12)});
+    }
+
     &__actions {
       top: var(--nora-space-4);
       right: var(--nora-space-4);
@@ -290,6 +331,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .recommendation-card__image,
   .recommendation-card__actions,
   .recommendation-card__indicators,
   .recommendation-card__bag {

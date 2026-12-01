@@ -11,6 +11,10 @@
     --section-gap: var(--nora-space-32);
   }
 
+  &__intro {
+    padding-block-start: var(--nora-space-8);
+  }
+
   &__content {
     --section-gap: var(--home-section-gap);
   }
@@ -60,6 +64,8 @@
 
     &__intro {
       --section-gap: var(--nora-space-40);
+
+      padding-block-start: var(--nora-space-16);
     }
 
     &__brands {
@@ -71,11 +77,5 @@
     &__reviews {
       --section-gap: var(--home-section-gap);
     }
-  }
-}
-
-@include helpers.mobile {
-  .page-with-header:has(main > .home-sections) > .header {
-    margin-block-end: var(--nora-space-16);
   }
 }

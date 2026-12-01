@@ -1,0 +1,59 @@
+@mixin layers {
+  --nora-icon-link-background: var(--nora-color-text-primary);
+  --nora-icon-link-duration: .3s;
+  --nora-icon-link-delay: calc(var(--nora-icon-link-duration) / 1.8);
+  --nora-icon-link-ease-in: cubic-bezier(.9, 0, 1, 1);
+  --nora-icon-link-ease-out: cubic-bezier(0, .25, 0, 1);
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    border-radius: inherit;
+    content: '';
+
+    transition-property: transform;
+    transition-duration: var(--nora-icon-link-duration);
+  }
+
+  &::before {
+    z-index: -2;
+
+    background: var(--nora-icon-link-background);
+
+    transition-delay: var(--nora-icon-link-delay);
+    transition-timing-function: var(--nora-icon-link-ease-out);
+  }
+
+  &::after {
+    z-index: -1;
+
+    background: var(--nora-color-brand-accent);
+    transform: translateY(100%);
+
+    transition-timing-function: var(--nora-icon-link-ease-in);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+@mixin hover {
+  &::before {
+    transform: scale(.85);
+    transition-delay: 0s;
+    transition-timing-function: var(--nora-icon-link-ease-in);
+  }
+
+  &::after {
+    transform: translateY(0);
+    transition-delay: var(--nora-icon-link-delay);
+    transition-timing-function: var(--nora-icon-link-ease-out);
+  }
+}

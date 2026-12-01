@@ -28,7 +28,7 @@ if (toggle) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   let motion = null;
-  let tabletLabels = null;
+  let drawerLabels = null;
 
   function setExpanded(open) {
     toggle.setAttribute('aria-expanded', String(open));
@@ -38,7 +38,7 @@ if (toggle) {
 
   function hideDrawer() {
     drawer.classList.remove('is-visible');
-    tabletLabels?.pause(0);
+    drawerLabels?.pause(0);
   }
 
   function alignDrawer() {
@@ -61,16 +61,17 @@ if (toggle) {
 
     motion = revealMenuShade(gsap.timeline({
       paused: true,
-      onReverseComplete: hideDrawer,
+      onReverseComplete: () => {
+        if (!isOpen()) hideDrawer();
+      },
     }), shade)
       .fromTo(navigation, { [axis]: tablet ? -100 : 100 }, { [axis]: 0, ...menuSlide }, 0);
-    if (tablet) tabletLabels = revealMenuLabels(gsap.timeline({ paused: true }), links, 0.2, 0.035);
-    else revealMenuLabels(motion, mobileLabels, 0.2, 0.035);
+    drawerLabels = revealMenuLabels(gsap.timeline({ paused: true }), tablet ? links : mobileLabels, 0.2, 0.035);
     setExpanded(false);
 
     return () => {
       motion = null;
-      tabletLabels = null;
+      drawerLabels = null;
       setExpanded(false);
       hideDrawer();
       if (tablet) {
@@ -84,26 +85,26 @@ if (toggle) {
 
   function setOpen(open, immediate = false) {
     if (!motion) return;
+    const tablet = tabletMenuSlot.contains(toggle);
     setExpanded(open);
 
     if (open) {
       drawer.classList.add('is-visible');
-      const tablet = tabletMenuSlot.contains(toggle);
       if (tablet) alignDrawer();
       if (reducedMotion.matches) {
         motion.progress(1).pause();
-        tabletLabels?.progress(1).pause();
+        drawerLabels?.progress(1).pause();
       } else {
         motion.timeScale(1).play();
-        tabletLabels?.play();
+        drawerLabels?.play();
       }
       (tablet ? closeButton : firstLink).focus({ preventScroll: true });
     } else if (immediate || reducedMotion.matches || motion.progress() === 0) {
       motion.pause(0, true);
       hideDrawer();
     } else {
-      tabletLabels?.pause();
-      motion.timeScale(tabletLabels ? desktopCloseSpeed : 1).reverse();
+      drawerLabels?.pause();
+      motion.timeScale(tablet ? desktopCloseSpeed : 1).reverse();
     }
   }
 

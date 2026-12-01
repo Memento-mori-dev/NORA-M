@@ -419,6 +419,7 @@
   .catalog-menu {
     top: 0;
     bottom: var(--header-bottom-height);
+    z-index: 7;
 
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: helpers.rem(52) helpers.rem(40) minmax(0, 1fr);

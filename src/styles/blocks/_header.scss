@@ -2,10 +2,17 @@
 
 $tablet-header-max-width: 1310;
 
+:root {
+  scroll-padding-block-start: var(--header-height, 0px);
+}
+
 .header {
   --header-drawer-breakpoint: #{helpers.rem($tablet-header-max-width)};
 
-  border-bottom: helpers.rem(1) solid var(--nora-color-border-subtle-translucent);
+  position: sticky;
+  top: 0;
+  z-index: 6;
+
   background: var(--nora-color-background-canvas);
   color: var(--nora-color-text-primary);
 
@@ -301,7 +308,15 @@ $tablet-header-max-width: 1310;
   }
 
   @include helpers.mobile {
-    margin-bottom: helpers.rem(8);
+    transition: top var(--transition-duration) var(--transition-easing);
+
+    &.is-top-hidden:not(:has(.header__logo:focus-visible, .header__search-form--mobile:focus-within)) {
+      top: calc(-1 * var(--header-height, 0px));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     &__bottom {
       position: fixed;
@@ -541,7 +556,6 @@ $tablet-header-max-width: 1310;
   }
 
   @include helpers.mobile-above {
-    border-bottom: 0;
     background: var(--nora-color-background-subtle);
 
     &__bottom,
@@ -810,8 +824,6 @@ $tablet-header-max-width: 1310;
       --header-columns: var(--header-logo-width) var(--header-catalog-width) minmax(0, 1fr);
       --header-logo-inset: calc((var(--header-logo-width) - #{helpers.rem(112)}) / 2);
       --header-utility-gap: clamp(#{helpers.rem(5)}, calc(1.2vw - #{helpers.rem(4)}), #{helpers.rem(8)});
-
-      border-bottom: helpers.rem(1) solid var(--nora-color-border-subtle-translucent);
 
       &__inner {
         gap: helpers.rem(9);

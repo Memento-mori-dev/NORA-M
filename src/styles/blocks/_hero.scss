@@ -618,13 +618,12 @@
       stroke: var(--nora-color-black);
       stroke-width: 1;
       stroke-dasharray: 1;
-      transition-property: stroke, stroke-width;
+      transition-property: stroke;
     }
 
     @media (any-hover: hover) {
       &__controls--arrows .nora-slider-arrow--next:hover &__timeline-progress {
         stroke: var(--nora-color-brand-accent);
-        stroke-width: 3;
       }
     }
   }

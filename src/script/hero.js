@@ -67,7 +67,7 @@ if (hero) {
         const replacements = node.data.split(/(\s+)/).filter(Boolean).map((part) => {
           if (/^\s+$/.test(part)) return document.createTextNode(part);
           const word = document.createElement('span');
-          word.style.display = 'inline-block';
+          word.style.position = 'relative';
           word.textContent = part;
           words.push(word);
           return word;
@@ -88,7 +88,7 @@ if (hero) {
       }
       for (const line of lines.values()) {
         timeline
-          .fromTo(line, { y: 16 }, { y: 0, duration: 0.7, ease: menuSlide.ease }, position)
+          .fromTo(line, { top: 16 }, { top: 0, duration: 0.7, ease: menuSlide.ease, autoRound: false }, position)
           .fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.52, ease: 'none' }, position);
         position += 0.08;
       }
