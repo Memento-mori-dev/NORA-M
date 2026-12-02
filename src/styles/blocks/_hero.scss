@@ -404,6 +404,10 @@
       display: block;
     }
 
+    &__panels:not(.swiper) > &__track > &__page:not(:first-child) {
+      display: none;
+    }
+
     &__panels > &__track {
       align-items: stretch;
 
@@ -580,6 +584,11 @@
     &__panels {
       overflow: hidden;
       isolation: isolate;
+    }
+
+    &__track,
+    &__page {
+      display: contents;
     }
 
     &__info {

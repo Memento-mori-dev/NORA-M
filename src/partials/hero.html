@@ -1,97 +1,107 @@
 <section class="hero" aria-label="Промо НОРА-М">
   <div class="hero__panels" id="hero-panels">
-    <div class="hero__info">
-      <div class="hero__copy">
-        <h1 id="hero-title">Навесные замки <span class="hero__brand">Нора<span class="hero__brand-accent">-М</span></span></h1>
-        <p>Надёжная защита для улицы в любую погоду и в любое время года. Модель разработана специально для эксплуатации на открытом воздухе и сочетает высокую защиту<span class="hero__wide-copy">, влагостойкость и яркий фирменный дизайн</span>.</p>
-        {{> nora-icon-link className="hero__cta hero__desktop-only" href="#hero-product" label="Узнать подробнее" showLabel=true hideIcon=true }}
-        {{> nora-icon-link className="hero__cta hero__mobile-only" href="https://m.nora-m.ru/catalog/navesnye-zamki/vsepogodnye-zamki/zamok-navesnoy-vsepogodnyy-znv-702/?art=20474" label="Узнать подробнее" showLabel=true hideIcon=true }}
-      </div>
-      <dl class="hero__features">
-        {{> hero-feature icon="check" label="Гарантия" value="3 года"}}
-        {{> hero-feature icon="cycles" label="Ресурс срабатывания" value="500 000 циклов"}}
-        {{> hero-feature icon="steel" label="Материал" value="Сталь"}}
-      </dl>
-      <figure class="hero__diagram">
-        <div class="hero__drawing">
-          <span class="hero__corners" aria-hidden="true"></span>
-          <img class="hero__drawing-layer" src="/src/assets/hero/lock-card.webp" width="768" height="768" alt="Технический рисунок навесного замка">
-          <img class="hero__drawing-layer" src="/src/assets/hero/closer-card.webp" width="768" height="768" alt="Дверной доводчик" hidden>
-          <img class="hero__drawing-layer" src="/src/assets/hero/accessories-card.webp" width="768" height="768" alt="Технический рисунок дверного доводчика" hidden>
-          <img class="hero__drawing-layer" src="/src/assets/hero/hinge-card.webp" width="768" height="768" alt="Дверная петля" hidden>
+    <div class="hero__track swiper-wrapper">
+      <div class="hero__page swiper-slide">
+        <div class="hero__info">
+          <div class="hero__copy">
+            <h1 id="hero-title">Навесные замки <span class="hero__brand">Нора<span class="hero__brand-accent">-М</span></span></h1>
+            <p>Надёжная защита для улицы в любую погоду и в любое время года. Модель разработана специально для эксплуатации на открытом воздухе и сочетает высокую защиту<span class="hero__wide-copy">, влагостойкость и яркий фирменный дизайн</span>.</p>
+            {{> nora-icon-link className="hero__cta hero__desktop-only" href="#hero-product" label="Узнать подробнее" showLabel=true hideIcon=true }}
+            {{> nora-icon-link className="hero__cta hero__mobile-only" href="https://m.nora-m.ru/catalog/navesnye-zamki/vsepogodnye-zamki/zamok-navesnoy-vsepogodnyy-znv-702/?art=20474" label="Узнать подробнее" showLabel=true hideIcon=true }}
+          </div>
+          <dl class="hero__features">
+            {{> hero-feature icon="check" label="Гарантия" value="3 года"}}
+            {{> hero-feature icon="cycles" label="Ресурс срабатывания" value="500 000 циклов"}}
+            {{> hero-feature icon="steel" label="Материал" value="Сталь"}}
+          </dl>
+          <figure class="hero__diagram">
+            <div class="hero__drawing">
+              <span class="hero__corners" aria-hidden="true"></span>
+              <img class="hero__drawing-layer" src="/src/assets/hero/lock-card.webp" width="768" height="768" alt="Технический рисунок навесного замка">
+              <img class="hero__drawing-layer" src="/src/assets/hero/closer-card.webp" width="768" height="768" alt="Дверной доводчик" hidden>
+              <img class="hero__drawing-layer" src="/src/assets/hero/accessories-card.webp" width="768" height="768" alt="Технический рисунок дверного доводчика" hidden>
+              <img class="hero__drawing-layer" src="/src/assets/hero/hinge-card.webp" width="768" height="768" alt="Дверная петля" hidden>
+            </div>
+            <figcaption>
+              <div>Размеры: <span>45мм, 58мм, 72мм, 83мм</span></div>
+              <div hidden>Дверные доводчики НОРА-М</div>
+              <div hidden>Размеры: <span>45мм, 58мм, 72мм, 83мм</span></div>
+              <div hidden>Дверные петли НОРА-М</div>
+            </figcaption>
+          </figure>
         </div>
-        <figcaption>
-          <div>Размеры: <span>45мм, 58мм, 72мм, 83мм</span></div>
-          <div hidden>Дверные доводчики НОРА-М</div>
-          <div hidden>Размеры: <span>45мм, 58мм, 72мм, 83мм</span></div>
-          <div hidden>Дверные петли НОРА-М</div>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="hero__scene hero__slide">
-      <img class="hero__photo" src="/src/assets/hero/scene.png?webp" fetchpriority="high" alt="Оранжевый всепогодный навесной замок НОРА-М с ключами">
-      <a class="hero__product" id="hero-product" href="https://m.nora-m.ru/catalog/navesnye-zamki/vsepogodnye-zamki/zamok-navesnoy-vsepogodnyy-znv-702/?art=20474">
-        <div class="hero__thumbnail"><img src="/src/assets/hero/product.png?webp" alt=""></div>
-        <div class="hero__product-copy">
-          <h2>Замок навесной всепогодный ЗНВ 702дд</h2>
-          <p>Ремкомплект</p>
-          <strong>744 ₽</strong>
-        </div>
-        <span class="hero__product-arrow" aria-hidden="true"></span>
-      </a>
-    </div>
-    <div class="hero__info" hidden>
-      <div class="hero__copy">
-        <h2>Доводчики <span class="hero__brand">Нора<span class="hero__brand-accent">-М</span></span></h2>
-        <p>Плавное и контролируемое закрывание дверей. Доводчики НОРА-М для дома, офиса и общественных пространств. Выберите подходящее решение в каталоге.</p>
-        {{> nora-icon-link className="hero__cta" href="https://nora-m.ru/shop/dvernye-dovodchiki/" label="Узнать подробнее" showLabel=true hideIcon=true }}
-      </div>
-      <dl class="hero__features">
-        {{> hero-feature icon="check" label="Назначение" value="Закрывание дверей"}}
-        {{> hero-feature icon="cycles" label="Механизм" value="Плавное движение"}}
-        {{> hero-feature icon="steel" label="Категория" value="Доводчики"}}
-      </dl>
-    </div>
-    <div class="hero__scene hero__slide" hidden>
-      <img class="hero__photo hero__photo--category" src="/src/assets/hero/closers.jpg?webp" alt="Дверные доводчики НОРА-М">
-    </div>
-    <div class="hero__info" hidden>
-      <div class="hero__copy">
-        <h2>Аксессуары для дверей</h2>
-        <p>Доводчики Sonex сочетают в себе современные технологии, долговечность и простоту установки. Они обеспечат плавное и тихое закрывание двери, помогут снизить нагрузку на петли и продлить срок службы дверной конструкции.</p>
-        {{> nora-icon-link className="hero__cta" href="https://nora-m.ru/shop/furnitura/" label="Узнать подробнее" showLabel=true hideIcon=true }}
-      </div>
-    <dl class="hero__features">
-        {{> hero-feature icon="check" label="Гарантия" value="3 года"}}
-        {{> hero-feature icon="cycles" label="Ресурс срабатывания" value="500 000 циклов"}}
-        {{> hero-feature icon="steel" label="Материал" value="Сталь"}}
-      </dl>
-    </div>
-    <div class="hero__door-slide hero__slide swiper" hidden>
-      <div class="swiper-wrapper">
-        <div class="hero__door-frame hero__door-frame--closer swiper-slide">
-          <img draggable="false" src="/src/assets/hero/door-closer.png?webp" alt="Доводчик на деревянной двери">
-        </div>
-        <div class="hero__door-frame hero__door-frame--hinge swiper-slide">
-          <img draggable="false" src="/src/assets/hero/door-hinge.png?webp" alt="Петля на деревянной двери">
+        <div class="hero__scene hero__slide">
+          <img class="hero__photo" src="/src/assets/hero/scene.png" width="1100" height="614" sizes="(width <= 64rem) calc(138vw - 2rem), (width <= 119rem) 56vw, 1060px" data-responsive fetchpriority="high" alt="Оранжевый всепогодный навесной замок НОРА-М с ключами">
+          <a class="hero__product" id="hero-product" href="https://m.nora-m.ru/catalog/navesnye-zamki/vsepogodnye-zamki/zamok-navesnoy-vsepogodnyy-znv-702/?art=20474">
+            <div class="hero__thumbnail"><img src="/src/assets/hero/product.png" width="96" height="96" sizes="96px" data-responsive alt=""></div>
+            <div class="hero__product-copy">
+              <h2>Замок навесной всепогодный ЗНВ 702дд</h2>
+              <p>Ремкомплект</p>
+              <strong>744 ₽</strong>
+            </div>
+            <span class="hero__product-arrow" aria-hidden="true"></span>
+          </a>
         </div>
       </div>
-      <div class="hero__door-pagination swiper-pagination"></div>
-    </div>
-    <div class="hero__info" hidden>
-      <div class="hero__copy">
-        <h2>Дверные петли <span class="hero__brand">Нора<span class="hero__brand-accent">-М</span></span></h2>
-        <p>Деталь, с которой начинается движение двери. Петли НОРА-М для дверной фурнитуры — найдите подходящий вариант в каталоге.</p>
-        {{> nora-icon-link className="hero__cta" href="https://nora-m.ru/shop/dvernye-petli/" label="Узнать подробнее" showLabel=true hideIcon=true }}
+      <div class="hero__page swiper-slide">
+        <div class="hero__info" hidden>
+          <div class="hero__copy">
+            <h2>Доводчики <span class="hero__brand">Нора<span class="hero__brand-accent">-М</span></span></h2>
+            <p>Плавное и контролируемое закрывание дверей. Доводчики НОРА-М для дома, офиса и общественных пространств. Выберите подходящее решение в каталоге.</p>
+            {{> nora-icon-link className="hero__cta" href="https://nora-m.ru/shop/dvernye-dovodchiki/" label="Узнать подробнее" showLabel=true hideIcon=true }}
+          </div>
+          <dl class="hero__features">
+            {{> hero-feature icon="check" label="Назначение" value="Закрывание дверей"}}
+            {{> hero-feature icon="cycles" label="Механизм" value="Плавное движение"}}
+            {{> hero-feature icon="steel" label="Категория" value="Доводчики"}}
+          </dl>
+        </div>
+        <div class="hero__scene hero__slide" hidden>
+          <template><img class="hero__photo hero__photo--category" src="/src/assets/hero/closers.jpg" width="960" height="646" sizes="(width <= 64rem) 100vw, (width <= 119rem) 50vw, 944px" data-responsive alt="Дверные доводчики НОРА-М"></template>
+        </div>
       </div>
-      <dl class="hero__features">
-        {{> hero-feature icon="check" label="Назначение" value="Установка дверей"}}
-        {{> hero-feature icon="cycles" label="Механизм" value="Открывание и закрывание"}}
-        {{> hero-feature icon="steel" label="Категория" value="Петли"}}
-      </dl>
-    </div>
-    <div class="hero__scene hero__slide" hidden>
-      <img class="hero__photo hero__photo--category" src="/src/assets/hero/hinges.jpg?webp" alt="Дверные петли НОРА-М">
+      <div class="hero__page swiper-slide">
+        <div class="hero__info" hidden>
+          <div class="hero__copy">
+            <h2>Аксессуары для дверей</h2>
+            <p>Доводчики Sonex сочетают в себе современные технологии, долговечность и простоту установки. Они обеспечат плавное и тихое закрывание двери, помогут снизить нагрузку на петли и продлить срок службы дверной конструкции.</p>
+            {{> nora-icon-link className="hero__cta" href="https://nora-m.ru/shop/furnitura/" label="Узнать подробнее" showLabel=true hideIcon=true }}
+          </div>
+        <dl class="hero__features">
+            {{> hero-feature icon="check" label="Гарантия" value="3 года"}}
+            {{> hero-feature icon="cycles" label="Ресурс срабатывания" value="500 000 циклов"}}
+            {{> hero-feature icon="steel" label="Материал" value="Сталь"}}
+          </dl>
+        </div>
+        <div class="hero__door-slide hero__slide swiper" hidden>
+          <div class="swiper-wrapper">
+            <div class="hero__door-frame hero__door-frame--closer swiper-slide">
+              <template><img draggable="false" src="/src/assets/hero/door-closer.png" width="960" height="647" sizes="(width <= 64rem) 100vw, (width <= 119rem) 25vw, 480px" data-responsive alt="Доводчик на деревянной двери"></template>
+            </div>
+            <div class="hero__door-frame hero__door-frame--hinge swiper-slide">
+              <template><img draggable="false" src="/src/assets/hero/door-hinge.png" width="960" height="647" sizes="(width <= 64rem) 100vw, (width <= 119rem) 39vw, 750px" data-responsive alt="Петля на деревянной двери"></template>
+            </div>
+          </div>
+          <div class="hero__door-pagination swiper-pagination"></div>
+        </div>
+      </div>
+      <div class="hero__page swiper-slide">
+        <div class="hero__info" hidden>
+          <div class="hero__copy">
+            <h2>Дверные петли <span class="hero__brand">Нора<span class="hero__brand-accent">-М</span></span></h2>
+            <p>Деталь, с которой начинается движение двери. Петли НОРА-М для дверной фурнитуры — найдите подходящий вариант в каталоге.</p>
+            {{> nora-icon-link className="hero__cta" href="https://nora-m.ru/shop/dvernye-petli/" label="Узнать подробнее" showLabel=true hideIcon=true }}
+          </div>
+          <dl class="hero__features">
+            {{> hero-feature icon="check" label="Назначение" value="Установка дверей"}}
+            {{> hero-feature icon="cycles" label="Механизм" value="Открывание и закрывание"}}
+            {{> hero-feature icon="steel" label="Категория" value="Петли"}}
+          </dl>
+        </div>
+        <div class="hero__scene hero__slide" hidden>
+          <template><img class="hero__photo hero__photo--category" src="/src/assets/hero/hinges.jpg" width="960" height="646" sizes="(width <= 64rem) 100vw, (width <= 119rem) 50vw, 944px" data-responsive alt="Дверные петли НОРА-М"></template>
+        </div>
+      </div>
     </div>
   </div>
   <div class="hero__controls hero__controls--arrows" role="group" aria-label="Слайды">

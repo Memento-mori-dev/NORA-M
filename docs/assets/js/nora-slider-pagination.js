@@ -1,0 +1,1 @@
+function e(e){return{el:e,clickable:!0,bulletElement:`button`,bulletClass:`nora-slider-pagination__dot`,bulletActiveClass:`nora-slider-pagination__dot--active`}}export{e as t};

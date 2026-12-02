@@ -7,6 +7,7 @@ const hero = document.querySelector('.hero');
 
 if (hero) {
   const panels = hero.querySelector('.hero__panels');
+  const mobileTrack = panels.querySelector('.hero__track');
   const info = [...panels.querySelectorAll('.hero__info')];
   const slides = panels.querySelectorAll('.hero__slide');
   const arrows = hero.querySelectorAll('.hero__controls--arrows button');
@@ -124,7 +125,6 @@ if (hero) {
   let transition;
   let timer;
   let mobileSlider;
-  let mobileTrack;
 
   function hasHeroMotion() {
     return desktop.matches && !reducedMotion.matches;
@@ -194,6 +194,12 @@ if (hero) {
     timeline.call(syncCaption, [], 0.24);
   }
 
+  function loadSlideImages(slide) {
+    for (const template of slide.querySelectorAll('template')) {
+      template.replaceWith(template.content);
+    }
+  }
+
   function prepareGallery() {
     if (swiper.initialized) swiper.update();
     else swiper.init();
@@ -227,6 +233,7 @@ if (hero) {
     const previousIndex = activeIndex;
     const outgoing = slides[previousIndex];
     const incoming = slides[index];
+    loadSlideImages(incoming);
     const animate = hasHeroMotion();
     activeIndex = index;
 
@@ -288,6 +295,8 @@ if (hero) {
 
   function selectMobilePage(index) {
     activeIndex = index;
+    loadSlideImages(slides[index]);
+    if (slides[index] === gallery) prepareGallery();
     Array.from(mobileTrack.children).forEach((page, pageIndex) => {
       page.inert = pageIndex !== index;
       dots[pageIndex].setAttribute('aria-pressed', String(pageIndex === index));
@@ -303,8 +312,7 @@ if (hero) {
       mobileSlider.destroy();
       mobileSlider = null;
       panels.classList.remove('swiper');
-      slides.forEach((slide, index) => panels.insertBefore(info[index], mobileTrack).after(slide));
-      mobileTrack.remove();
+      for (const page of mobileTrack.children) page.inert = false;
       slides.forEach((slide, index) => {
         slide.hidden = index !== activeIndex;
         slide.inert = index !== activeIndex;
@@ -317,16 +325,7 @@ if (hero) {
         slide.inert = false;
       });
       restoreIllustration();
-      mobileTrack = document.createElement('div');
-      mobileTrack.className = 'hero__track swiper-wrapper';
-      slides.forEach((slide, index) => {
-        const page = document.createElement('div');
-        page.className = 'hero__page swiper-slide';
-        info[index].hidden = false;
-        page.append(info[index], slide);
-        mobileTrack.append(page);
-      });
-      panels.append(mobileTrack);
+      info.forEach((panel) => { panel.hidden = false; });
       panels.classList.add('swiper');
       mobileSlider = new Swiper(panels, {
         initialSlide: activeIndex,
@@ -344,7 +343,6 @@ if (hero) {
         },
       });
       selectMobilePage(activeIndex);
-      prepareGallery();
     }
   }
 
@@ -383,9 +381,4 @@ if (hero) {
   document.fonts.ready.then(() => {
     if (mobileSlider?.params.autoHeight) mobileSlider.updateAutoHeight();
   });
-
-  if (hasHeroMotion()) {
-    timer?.kill();
-    animateSlide();
-  }
 }

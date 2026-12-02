@@ -1,0 +1,1 @@
+function e(e){return{prevEl:e.querySelector(`.nora-slider-arrow`),nextEl:e.querySelector(`.nora-slider-arrow--next`),addIcons:!1}}export{e as t};
