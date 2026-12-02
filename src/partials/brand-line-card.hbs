@@ -1,7 +1,7 @@
 <article class="brand-lines__card swiper-slide">
   <div class="brand-lines__cover">
     <div class="brand-lines__media">
-      <img class="brand-lines__photo{{#if nora}} brand-lines__photo--nora{{/if}}" src="{{photo}}" alt="" loading="lazy">
+      <img class="brand-lines__photo{{#if nora}} brand-lines__photo--nora{{/if}}" src="{{photo}}" width="420" height="{{#if nora}}243{{else}}244{{/if}}" sizes="(width < 48rem) calc(100vw - 3.5rem), (width < 120rem) 25vw, 460px" data-responsive alt="" loading="lazy">
     </div>
     <h3 class="nora-heading brand-lines__name">{{name}}</h3>
   </div>

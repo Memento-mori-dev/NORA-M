@@ -7,6 +7,7 @@ from tempfile import NamedTemporaryFile
 
 SOURCE_FORMATS = (".ttf", ".otf", ".woff2", ".woff")
 WEB_FORMATS = (".woff2", ".woff")
+WEIGHT_RANGES = {"unbounded": (400, 500)}
 
 
 def write_atomic(path, data):
@@ -19,12 +20,16 @@ def write_atomic(path, data):
         temporary_path.unlink(missing_ok=True)
 
 
-def convert_font(data, extension):
+def convert_font(data, extension, weight_range):
     try:
         from fontTools.ttLib import TTFont
 
         output = io.BytesIO()
         with TTFont(io.BytesIO(data), recalcTimestamp=False) as font:
+            if weight_range:
+                from fontTools.varLib.instancer import instantiateVariableFont
+
+                instantiateVariableFont(font, {"wght": weight_range}, inplace=True)
             font.flavor = extension[1:]
             font.save(output)
     except ImportError as error:
@@ -52,18 +57,19 @@ def prepare_fonts(directory):
     current = {}
     for name, files in families.items():
         preferred = next(files[extension] for extension in SOURCE_FORMATS if extension in files)
+        weight_range = WEIGHT_RANGES.get(name)
         output.mkdir(exist_ok=True)
         for extension in WEB_FORMATS:
             source = files.get(extension, preferred)
             target = output / f"{name}{extension}"
             data = source.read_bytes()
-            checksum = hashlib.sha256(data).hexdigest()
+            checksum = hashlib.sha256(data + (repr(weight_range).encode() if weight_range else b"")).hexdigest()
             current[target.name] = checksum
             if previous.get(target.name) == checksum and target.is_file():
                 continue
 
-            if source.suffix.lower() != extension:
-                data = convert_font(data, extension)
+            if source.suffix.lower() != extension or weight_range:
+                data = convert_font(data, extension, weight_range)
             write_atomic(target, data)
             print(f"Fonts: {source.name} -> generated/{target.name}")
 
