@@ -59,12 +59,15 @@
     font: 500 #{helpers.rem(12)} / 1.4 'Inter Tight', 'Onest', Arial, sans-serif;
   }
 
-  &__visual {
+  &__gallery {
     width: 100%;
     height: 100%;
+  }
 
-    display: grid;
-    place-items: center;
+  &__slide.swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     background: var(--nora-color-background-subtle);
 
@@ -99,6 +102,7 @@
   }
 
   &__actions,
+  &__indicators,
   &__bag {
     opacity: 0;
     pointer-events: none;
@@ -106,6 +110,7 @@
   }
 
   &:focus-within &__actions,
+  &:focus-within &__indicators,
   &:focus-within &__bag {
     opacity: 1;
     pointer-events: auto;
@@ -117,6 +122,7 @@
     }
 
     &:hover &__actions,
+    &:hover &__indicators,
     &:hover &__bag {
       opacity: 1;
       pointer-events: auto;
@@ -131,6 +137,34 @@
 
     display: flex;
     gap: var(--nora-space-4);
+  }
+
+  &__indicators.swiper-pagination-bullets.swiper-pagination-horizontal {
+    position: absolute;
+    bottom: helpers.rem(8);
+    left: 50%;
+    z-index: 2;
+
+    width: auto;
+
+    display: flex;
+    gap: var(--nora-space-4);
+
+    transform: translateX(-50%);
+
+    &.swiper-pagination-horizontal .swiper-pagination-bullet {
+      margin: 0;
+      width: helpers.rem(24);
+      height: helpers.rem(2);
+
+      border-radius: 0;
+      background: var(--nora-color-border-strong);
+      opacity: 1;
+    }
+
+    &.swiper-pagination-horizontal .swiper-pagination-bullet-active {
+      background: var(--nora-color-text-primary);
+    }
   }
 
   &__bag.nora-cart-button {
@@ -231,7 +265,7 @@
       aspect-ratio: 158 / 108;
     }
 
-    &__visual {
+    &__gallery {
       position: absolute;
       inset: 0;
     }
@@ -279,6 +313,7 @@
     }
 
     &__actions,
+    &__indicators,
     &__bag {
       opacity: 1;
       pointer-events: auto;
@@ -316,6 +351,7 @@
 @media (prefers-reduced-motion: reduce) {
   .recommendation-card__image,
   .recommendation-card__actions,
+  .recommendation-card__indicators,
   .recommendation-card__bag {
     transition: none;
   }

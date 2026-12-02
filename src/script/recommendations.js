@@ -38,4 +38,16 @@ if (section) {
 
   initSlider();
   mobile.addEventListener('change', initSlider);
+
+  cards.forEach((card) => {
+    new Swiper(card.querySelector('.recommendation-card__gallery'), {
+      a11y: { paginationBulletMessage: 'Изображение {{index}}' },
+      nested: true,
+      speed: reduceMotion.matches ? 0 : 300,
+      pagination: {
+        el: card.querySelector('.recommendation-card__indicators'),
+        clickable: true,
+      },
+    });
+  });
 }
